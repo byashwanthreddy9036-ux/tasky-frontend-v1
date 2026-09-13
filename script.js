@@ -5,7 +5,7 @@ let tasks = JSON.parse(localStorage.getItem('tasks')) || []
 
 renderTasks()
 
-ADD_BTN.addEventListener('click', () => {
+function addTask() {
     let newTask = {
         taskId : Date.now(),
         taskname : INPUT_TASK.value.trim(),
@@ -19,6 +19,12 @@ ADD_BTN.addEventListener('click', () => {
     saveTasks()
     INPUT_TASK.value=''
     INPUT_TASK.focus()
+}
+
+ADD_BTN.addEventListener('click', addTask)
+
+INPUT_TASK.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addTask()
 })
 
 function saveTasks() {

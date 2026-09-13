@@ -30,7 +30,7 @@ body {
 
 #input-container {
     display: flex;
-    justify-content: space-between;
+    gap: 10px;
     background-color: rgb(61, 61, 61);
     color: white;
     border: 0px;
@@ -48,8 +48,9 @@ body {
     color: white;
 }
 
-#input{
-    width: 350px;
+#input {
+    flex: 1;
+    min-width: 0;
 }
 
 #add-btn {
